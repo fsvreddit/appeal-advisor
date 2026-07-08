@@ -1,10 +1,11 @@
 import { OnModMailRequest, TriggerResponse } from "@devvit/web/shared";
 import { Context } from "hono";
-import { context, GetConversationResponse, reddit, scheduler } from "@devvit/web/server";
-import { handleAppeal, isUserBanned, ModmailMessage, SendModmailAsyncData } from "../core";
+import { context, GetConversationResponse, reddit, scheduler, settings } from "@devvit/web/server";
+import { AppSetting, getBanDate, handleAppeal, isUserBanned, ModmailMessage, SendModmailAsyncData } from "../core";
 import { hasTriggerBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
 import { SchedulerJob } from "../scheduler";
-import { addSeconds } from "date-fns";
+import { addSeconds, differenceInWeeks } from "date-fns";
+import pluralize from "pluralize";
 
 async function handleAppMention (message: ModmailMessage): Promise<TriggerResponse> {
     const userMessage = message.messagesInConversation.find(msg => msg.author?.name === message.participant);
@@ -101,6 +102,20 @@ export const handleModmail = async (c: Context) => {
 
     if (!firstMessageFromParticipant?.bodyMarkdown) {
         return c.json<TriggerResponse>({ message: "first message from participant has no body" }, 200);
+    }
+
+    const banDate = await getBanDate(modmailMessage.participant);
+    if (!banDate) {
+        return c.json<TriggerResponse>({ message: "ban date not found, not sending message" }, 200);
+    }
+
+    const weeksBeforeReminderSetting = await settings.get<number>(AppSetting.WeeksBeforeReminder) ?? 1;
+    if (weeksBeforeReminderSetting < 0) {
+        return c.json<TriggerResponse>({ message: "ignoring message because the weeks before reminder setting is negative" }, 200);
+    }
+
+    if (differenceInWeeks(new Date(), banDate) < weeksBeforeReminderSetting) {
+        return c.json<TriggerResponse>({ message: `ignoring message because the user was banned less than ${weeksBeforeReminderSetting} ${pluralize("week", weeksBeforeReminderSetting)} ago` }, 200);
     }
 
     const data: SendModmailAsyncData = {

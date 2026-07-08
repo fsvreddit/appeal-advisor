@@ -46,6 +46,13 @@
   },
   "settings": {
     "subreddit": {
+        "weeksBeforeReminder": {
+            "label": "Weeks Before Reminder",
+            "helpText": "Number of weeks after a ban before the app will prompt a mod team that they can use this app. Set to zero to always prompt, or -1 to never prompt.",
+            "type": "number",
+            "defaultValue": 1,
+            "validationEndpoint": "/internal/validators/weeks-before-reminder-setting"
+        },
         "subredditTerminology": {
             "label": "Subreddit Terminology",
             "helpText": "Any subreddit-specific terminology that might commonly appear in ban reasons or mod notes to help understand context. One per line in the format 'term: meaning' e.g. 'necrospam: spamming links in old threads to evade detection'",

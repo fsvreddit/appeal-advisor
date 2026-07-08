@@ -1,5 +1,6 @@
 export enum AppSetting {
     // Sub-scoped settings
+    WeeksBeforeReminder = "weeksBeforeReminder",
     SubredditTerminology = "subredditTerminology",
 
     // App-scoped settings
