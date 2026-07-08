@@ -2,7 +2,7 @@ import { context, Post, reddit, scheduler, settings, SettingsValues } from "@dev
 import { isT3, TriggerResponse } from "@devvit/web/shared";
 import { format } from "date-fns";
 import _ from "lodash";
-import { AppSetting, CallOpenAIData, getAPIKey, getBanDate, incrementAppealsThisMonth, ModmailMessage } from ".";
+import { AppSetting, CallOpenAIData, getAPIKey, getBanInfo, incrementAppealsThisMonth, ModmailMessage } from ".";
 import OpenAI from "openai";
 import { SchedulerJob } from "../scheduler";
 
@@ -141,9 +141,12 @@ export async function handleAppeal (messageBody: string, modmailMessage: Modmail
 
     let prompt = `${basePrompt}\n\n## User's appeal message:\n\n${blockquoteText(messageBody)}`;
 
-    const banDate = await getBanDate(modmailMessage.participant);
-    if (banDate) {
-        prompt += `\n\nThe user was banned on ${format(banDate, "yyyy-MM-dd")}. This may be relevant context for evaluating the appeal.`;
+    const banInfo = await getBanInfo(modmailMessage.participant);
+    if (banInfo) {
+        prompt += `\n\nThe user was banned on ${format(banInfo.banDate, "yyyy-MM-dd")}. This may be relevant context for evaluating the appeal.`;
+        if (banInfo.note) {
+            prompt += `\n\nThe moderator note associated with the ban is: "${banInfo.note}".`;
+        }
     }
 
     const rules = await reddit.getRules(context.subredditName);

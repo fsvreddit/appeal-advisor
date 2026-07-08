@@ -21,21 +21,10 @@
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install",
     "onAppUpgrade": "/internal/triggers/on-app-upgrade",
-    "onModAction": "/internal/triggers/on-mod-action",
     "onModMail": "/internal/triggers/on-modmail"
   },
   "scheduler": {
     "tasks": {
-        "cleanupDeletedAccounts": {
-            "endpoint": "/internal/scheduler/cleanup-deleted-accounts",
-            "cron": "30 * * * *",
-            "data": {
-                "fromCron": true
-            }
-        },
-        "populateInitialBanDates": {
-            "endpoint": "/internal/scheduler/populate-initial-ban-dates"
-        },
         "callOpenAI": {
             "endpoint": "/internal/scheduler/call-openai"
         },
