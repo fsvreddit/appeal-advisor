@@ -24,6 +24,10 @@ Example response:
 
 ## Change History
 
+### v1.1.1
+
+* Mitigate against duplicate messages if Dev Platform is having issues
+
 ### v1.1
 
 * Add configurable setting to control when the app will prompt you that an appeal analysis can be done. This is to reduce clutter in modmail for very recent bans, where an analysis is less likely to be useful.

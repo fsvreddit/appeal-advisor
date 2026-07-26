@@ -186,6 +186,7 @@ export async function handleAppeal (messageBody: string, modmailMessage: Modmail
     const data: CallOpenAIData = {
         prompt,
         conversationId: modmailMessage.conversationId,
+        jobGuid: crypto.randomUUID(),
     };
 
     // Actually do OpenAI call in a scheduled job to avoid hitting execution time limits for the trigger

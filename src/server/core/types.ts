@@ -13,15 +13,12 @@ export interface ModmailMessage {
 export type CallOpenAIData = {
     prompt: string;
     conversationId: string;
-};
-
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-export type CleanupDeletedAccountsData = {
-    fromCron: boolean;
+    jobGuid: string;
 };
 
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 export type SendModmailAsyncData = {
     conversationId: string;
     message: string;
+    jobGuid: string;
 };
