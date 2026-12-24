@@ -24,6 +24,12 @@ Example response:
 
 ## Change History
 
+### v1.1.2
+
+* Added upgrade notifier feature
+* Appeals no longer consider Reddit's AI summary about the user
+* Update Devvit and dependencies
+
 ### v1.1.1
 
 * Mitigate against duplicate messages if Dev Platform is having issues
@@ -43,4 +49,4 @@ Appeal Advisor is open source under the BSD three-clause license. [You can find 
 
 ## Fetch Domains
 
-* api.openai.com: This app uses the OpenAI API to handle appeals.
+* api.openai.com: This app uses the OpenAI API to handle appeals. OpenAI receives a payload of the user's appeal message, their recent history, mod notes, details of the user's ban and any configured subreddit-specific terminology, along with a prompt asking OpenAI to assess the account, and OpenAI then returns an assessment.

@@ -2,7 +2,7 @@ import { OnModMailRequest, TriggerResponse } from "@devvit/web/shared";
 import { Context } from "hono";
 import { context, GetConversationResponse, reddit, scheduler, settings } from "@devvit/web/server";
 import { AppSetting, getBanInfo, handleAppeal, ModmailMessage, SendModmailAsyncData } from "../core";
-import { hasTriggerBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
+import { hasEventBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
 import { SchedulerJob } from "../scheduler";
 import { addSeconds, differenceInWeeks } from "date-fns";
 import pluralize from "pluralize";
@@ -46,7 +46,7 @@ export const handleModmail = async (c: Context) => {
         return c.json<TriggerResponse>({ message: "conversation is not a user conversation" }, 200);
     }
 
-    if (await hasTriggerBeenHandled(`modmail:${modmailRequest.messageId}`)) {
+    if (await hasEventBeenHandled(`modmail:${modmailRequest.messageId}`)) {
         return c.json<TriggerResponse>({ message: "modmail message has already been handled" }, 200);
     }
 

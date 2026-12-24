@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "modmailtranslate",
+  "name": "appeal-advisor",
   "version": "0.0.0",
   "license": "BSD-3-Clause",
   "type": "module",
@@ -12,31 +12,33 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "login": "devvit login",
     "test": "vitest run --config vitest.config.ts",
-    "type-check": "tsc --build"
+    "type-check": "tsc --build --noEmit"
   },
   "engines": {
     "node": ">=22.2.0"
   },
   "dependencies": {
-    "@devvit/start": "0.13.9",
-    "@devvit/web": "0.13.9",
-    "@fsvreddit/fsv-devvit-web-helpers": "github:fsvreddit/fsv-devvit-web-helpers",
+    "@devvit/shared-types": "0.15.9",
+    "@devvit/start": "0.15.9",
+    "@devvit/web": "0.15.9",
+    "@fsvreddit/fsv-devvit-web-helpers": "^1.0.0",
     "@hono/node-server": "^2.0.0",
     "date-fns": "^4.1.0",
-    "hono": "^4.11.7",
+    "devvit-routes-helper": "0.0.5",
+    "hono": "^5.0.5",
     "lodash": "^4.18.1",
-    "openai": "^6.34.0",
+    "openai": "^7.82.1",
     "pluralize": "^8.0.0"
   },
   "devDependencies": {
-    "@fsvreddit/eslint-config": "github:fsvreddit/eslint-config",
+    "@fsvreddit/eslint-config": "^0.1.1",
     "@types/lodash": "^4.17.24",
-    "@types/node": "^22.19.7",
+    "@types/node": "^26.6.12",
     "@types/pluralize": "^0.0.33",
-    "devvit": "0.13.9",
+    "devvit": "0.15.9",
     "eslint": "^10.0.0",
-    "typescript": "5.8.3",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
     "vite": "^8.0.0",
-    "vitest": "^4.1.5"
+    "vitest": "^5.1.2"
   }
 }

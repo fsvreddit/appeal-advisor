@@ -162,7 +162,7 @@ export async function handleAppeal (messageBody: string, modmailMessage: Modmail
         subreddit: context.subredditName,
         user: modmailMessage.participant,
         filter: "NOTE",
-    }).all();
+    }).all().then(notes => notes.filter(note => note.operator.name !== modmailMessage.participant));
 
     if (modNotes.length > 0) {
         prompt += "\n\n## Notes about the user left by moderators:\n\n";

@@ -30,6 +30,9 @@
         },
         "sendModmailAsync": {
             "endpoint": "/internal/scheduler/send-modmail-async"
+        },
+        "upgradeNotifier": {
+            "endpoint": "/internal/scheduler/upgrade-notifier"
         }
     }
   },
@@ -48,6 +51,12 @@
             "type": "paragraph",
             "defaultValue": "",
             "validationEndpoint": "/internal/validators/subreddit-terminology"
+        },
+        "upgradeNotifier": {
+            "label": "Upgrade Notifier",
+            "helpText": "Get notified when this app has a new upgrade available",
+            "type": "boolean",
+            "defaultValue": true
         }
     },
     "global": {

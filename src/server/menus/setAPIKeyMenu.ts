@@ -8,6 +8,8 @@ export const setAPIKeyMenu = async (c: Context) => {
     let helpText: string | undefined;
     if (apiKey.type === "local") {
         helpText = "A local API key is currently set. Enter a new key to replace it, or enter 'delete' to remove it.";
+    } else {
+        helpText = "Enter your own OpenAI API key to use for analyzing appeals.";
     }
 
     return c.json<UiResponse>({

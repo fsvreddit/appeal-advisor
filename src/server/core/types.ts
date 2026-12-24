@@ -9,14 +9,12 @@ export interface ModmailMessage {
     messagesInConversation: MessageData[];
 }
 
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 export type CallOpenAIData = {
     prompt: string;
     conversationId: string;
     jobGuid: string;
 };
 
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 export type SendModmailAsyncData = {
     conversationId: string;
     message: string;
