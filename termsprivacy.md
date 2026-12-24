@@ -1,4 +1,4 @@
-# Modmail Translator
+# Appeal Advisor
 
 ## Privacy Policy
 
